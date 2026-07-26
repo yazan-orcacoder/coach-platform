@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{trainings.length}} New requests</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/coach"></ion-back-button>
+    </ion-buttons>
+    <ion-progress-bar *ngIf="processing" type="indeterminate"></ion-progress-bar>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <div *ngIf="trainings.length == 0">
+    <p>No new training requests.</p>
+  </div>
+  <ion-card *ngFor="let r of trainings">
+    <img [src]="mainService.ApiService.MediaService.getMedia(r.player.account.profileImage)" />
+    <ion-card-header>
+      <ion-card-title>{{r.player.firstName}}
+        {{r.player.lastName}}</ion-card-title>
+      <ion-card-subtitle>{{r.player.about}}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p> Experience: {{r.player.yearsOfPlaying}} years</p>
+      <p> Weight: {{r.player.weight}}</p>
+      <p> Height: {{r.player.height}}</p>
+      <p> gender: {{r.player.gender}}</p>
+      <p> Phonenumber: {{r.player.account.phoneNumber}}</p>
+      <ion-button (click)="acceptRequest(r)">Accept</ion-button>
+      <ion-button (click)="refuseRequest(r)" color="danger">Refuse</ion-button>
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>

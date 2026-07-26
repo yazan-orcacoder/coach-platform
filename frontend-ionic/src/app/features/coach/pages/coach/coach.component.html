@@ -1,0 +1,41 @@
+<ion-split-pane contentId="main-content">
+
+  <ion-router-outlet id="main-content">
+  </ion-router-outlet>
+
+  <ion-tabs>
+
+    <ion-tab-bar slot="bottom">
+
+      <ion-tab-button routerLink="/coach/trainings">
+        <ion-icon name="bicycle"></ion-icon>
+        <ion-label>Trainings</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button routerLink="/coach/enrollments">
+        <ion-icon name="ribbon"></ion-icon>
+        <ion-label>Enrollments</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button routerLink="/coach/">
+        <ion-icon name="home-outline"></ion-icon>
+        <ion-label>Home</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button routerLink="/coach/new-trainings">
+        <ion-icon name="person-add"></ion-icon>
+        <ion-label>Requests</ion-label>
+        <ion-badge *ngIf="newRequests" class="notification-badge">{{newRequests}}</ion-badge>
+      </ion-tab-button>
+
+      <ion-tab-button routerLink="/coach/my-profile">
+        <ion-icon name="person"></ion-icon>
+        <ion-label>Profile</ion-label>
+      </ion-tab-button>
+
+
+    </ion-tab-bar>
+
+  </ion-tabs>
+
+</ion-split-pane>

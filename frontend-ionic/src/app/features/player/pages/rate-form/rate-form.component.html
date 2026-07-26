@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Rate Coach</ion-title>
+    <ion-buttons slot="end" (click)="close()">
+      <ion-back-button defaultHref="/player/trainings"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form>
+    <ion-item>
+      <ion-label>Rating</ion-label>
+      <ion-buttons slot="end">
+        <ion-button *ngFor="let star of stars; let i = index" [class.star-button]="true"
+          [color]="star.selected ? 'warning' : 'medium'" (click)="selectStar(star)">
+          <ion-icon name="star"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="primary">
+      <ion-button expand="full" (click)="close()" color="danger">close</ion-button>
+      <ion-button expand="full" (click)="submitRating()" color="success">Submit</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{memberships.length}} Gyms</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/search/gyms"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card *ngFor="let m of memberships">
+    <img [src]="gymImage(m.gym)" />
+    <ion-card-header>
+      <ion-card-title>{{m.gym?.name}} </ion-card-title>
+      <div style="display: flex; justify-content: space-between; margin-top: 7px;">
+        <ion-card-subtitle>Start At: {{m.startDate | date}}</ion-card-subtitle>
+        <ion-card-subtitle>End: {{m.endDate | date}}</ion-card-subtitle>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 7px;">
+        <ion-card-subtitle>Paid: {{m.paid}}</ion-card-subtitle>
+        <ion-card-subtitle>Total Fee: {{m.fee}}</ion-card-subtitle>
+      </div>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="full" (click)="onWatch(m.gym?.gymID)">Watch</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

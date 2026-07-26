@@ -1,0 +1,79 @@
+/* Add component-specific styles here */
+ion-card {
+  margin: 10px;
+}
+
+ion-text h2 {
+  margin-top: 10px;
+}
+
+ion-chip {
+  margin: 5px;
+}
+
+ion-grid {
+  margin-top: 10px;
+}
+
+ion-col {
+  padding: 5px;
+}
+
+ion-img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Style the submit button in the form (exercise-form.component.scss) */
+ion-button[type="submit"] {
+  margin-top: 15px;
+}
+
+/* Center the form horizontally and vertically */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+/* Add more styles as needed */
+
+.leaflet {
+  height: 100%;
+}
+
+swiper-slide {
+  display: flex;
+  position: relative;
+
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  font-size: 18px;
+
+  text-align: center;
+  box-sizing: border-box;
+}
+
+swiper-slide img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+ion-content {
+  --ion-background-color: #f4f4f4;
+}
+
+ion-card, ion-searchbar { 
+  --ion-background-color: #fff;
+
+}

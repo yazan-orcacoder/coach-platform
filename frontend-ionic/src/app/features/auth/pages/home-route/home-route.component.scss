@@ -1,0 +1,26 @@
+ion-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.ion-padding {
+  display: flex;
+  height: 85%;
+  align-items: center;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.logo {
+  animation: fade-in 1s ease-in-out;
+}
+

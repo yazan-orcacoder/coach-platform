@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{enrollments.length}} Gyms</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/coach"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card *ngFor="let m of enrollments">
+    <img [src]="gymImage(m.gym)" />
+    <ion-card-header>
+      <ion-card-title>{{m.gym?.name}} </ion-card-title>
+      <div style="margin-top: 7px;">
+        <ion-item>
+          <ion-label>Status</ion-label>
+          <ion-badge color="{{ m.status === 'active' ? 'success' : 'danger' }}">
+            {{ m.status === 'active' ? 'Active' : 'Inactive' }}
+          </ion-badge>
+        </ion-item>
+
+      </div>
+      <div style="margin-top: 7px;">
+        <ion-item>
+          <ion-label>Salary</ion-label>
+          <ion-badge color="{{ m.status === 'active' ? 'success' : 'danger' }}">
+            {{ m.salary }}
+          </ion-badge>
+        </ion-item>
+
+      </div>
+
+      <ion-list>
+        <ion-item *ngFor="let shift of m.shiftTimes">
+          <ion-label>
+            <h2>{{ shift.day }}</h2>
+            <p>{{ shift.startTime }} - {{ shift.endTime }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+    </ion-card-header>
+
+  </ion-card>
+</ion-content>

@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Program</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/player/trainings"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <div class="ion-padding" *ngIf="!programID">
+    <p> The coach has not added a program yet.</p>
+  </div>
+  <form class="table-form" *ngIf="programID" [formGroup]="program">
+    <ion-item>
+      <ion-input readonly="true" label-placement="floating" label="Program name" formControlName="name"
+        type="text"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-textarea readonly="true" label-placement="floating" label="Description" formControlName="description"
+        type="textarea"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-input readonly="true" type="date" label-placement="floating" label="Start Date" formControlName="startDate"
+        displayFormat="YYYY-MM-DD">
+
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input readonly="true" label-placement="floating" label="End Date" formControlName="endDate" type="date"
+        displayFormat="YYYY-MM-DD">
+      </ion-input>
+    </ion-item>
+
+    <div formArrayName="days">
+      <!-- @ts-ignore -->
+      <div [@fadeInOut] *ngFor="let day of days.controls; let dayIndex = index" [formGroupName]="dayIndex">
+
+        <div class="table-header">
+          <ion-input readonly="true" label="Day" label-placement="floating" formControlName="day"></ion-input>
+        </div>
+        <ion-grid>
+          <ion-row>
+            <ion-col>Exercise</ion-col>
+            <ion-col>Sets</ion-col>
+            <ion-col>Reps</ion-col>
+            <ion-col>Muscle</ion-col>
+            <ion-col>Actions</ion-col>
+          </ion-row>
+
+          <div formArrayName="exercises">
+            <!-- @ts-ignore -->
+            <ion-row [@fadeInOut] *ngFor="let exercise of getDayExercises(day); let exerciseIndex = index"
+              [formGroupName]="exerciseIndex">
+              <ion-col><ion-input readonly="true" [value]="exercise.value.exercise.name"></ion-input></ion-col>
+              <ion-col><ion-input readonly="true" type="number" formControlName="sets"></ion-input></ion-col>
+              <ion-col><ion-input readonly="true" type="number" formControlName="reps"></ion-input></ion-col>
+              <ion-col><ion-input readonly="true" [value]="exercise.value.exercise.muscle"></ion-input></ion-col>
+              <ion-col>
+
+                <ion-button (click)="showDescription(exercise.value.exercise.description)" class="small-button"
+                  fill="solid">
+                  <ion-icon name="document-text"></ion-icon>
+                </ion-button>
+                <ion-button (click)="showVideo(exercise.value.exercise.video)" class="small-button" fill="solid">
+                  <ion-icon name="videocam"></ion-icon>
+                </ion-button>
+              </ion-col>
+            </ion-row>
+          </div>
+
+        </ion-grid>
+
+      </div>
+
+    </div>
+
+
+  </form>
+</ion-content>

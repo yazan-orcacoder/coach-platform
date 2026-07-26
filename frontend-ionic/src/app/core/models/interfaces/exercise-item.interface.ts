@@ -1,0 +1,9 @@
+import { Exercise } from "@models/exercise.model";
+
+
+export interface ExerciseItem {
+  sets: number;
+  reps: number[];
+  exercise: Exercise;
+  order: number;
+}

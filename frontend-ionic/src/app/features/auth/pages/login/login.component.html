@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+  <ion-progress-bar *ngIf="processing" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form">
+
+
+    <ion-item>
+      <ion-label>User Type</ion-label>
+      <ion-segment formControlName="role">
+        <ion-segment-button value="player">
+          <ion-label>Player</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="coach">
+          <ion-label>Coach</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input color="primary" type="email" formControlName="email"></ion-input>
+    </ion-item>
+
+
+    <ion-item>
+      <ion-label position="floating">Password</ion-label>
+      <ion-input color="primary" type="password" formControlName="password"></ion-input>
+    </ion-item>
+
+
+    <ion-button type="submit" expand="block" [disabled]="loginForm.invalid">Login</ion-button>
+
+    <div *ngIf="error" class="error-container">
+      <span class="error-message">{{error}}</span>
+    </div>
+
+  </form>
+
+  <p class="signup-prompt">
+    Don't have an account? <a routerLink="/signup">Sign up!</a>
+  </p>
+</ion-content>

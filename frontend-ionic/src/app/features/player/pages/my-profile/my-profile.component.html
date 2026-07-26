@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/settings">
+        <ion-icon name="settings" style="    font-size: 1.4rem;
+        margin-right: 10px;
+    "></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-progress-bar *ngIf="processing" type="indeterminate"></ion-progress-bar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+
+  <form (ngSubmit)="updateProfile()">
+
+    <ion-badge color="success" class="coin" style="margin-left: 11px;">
+      {{player?.account?.coins}}
+      <ion-icon name="cash-outline"></ion-icon>
+    </ion-badge>
+
+    <ion-item>
+      <ion-label position="floating">First Name</ion-label>
+      <ion-input name="firstName" [(ngModel)]="player.firstName"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Last Name</ion-label>
+      <ion-input name="lastName" [(ngModel)]="player.lastName"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Age</ion-label>
+      <ion-input type="number" name="age" [(ngModel)]="player.age"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Gender</ion-label>
+      <ion-select name="gender" [(ngModel)]="player.gender">
+        <ion-select-option value="male">Male</ion-select-option>
+        <ion-select-option value="female">Female</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Weight</ion-label>
+      <ion-input type="number" name="weight" [(ngModel)]="player.weight"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Height</ion-label>
+      <ion-input type="number" name="height" [(ngModel)]="player.height"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Years of Playing</ion-label>
+      <ion-input type="number" name="yearsOfPlaying" [(ngModel)]="player.yearsOfPlaying"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">About</ion-label>
+      <ion-textarea name="about" [(ngModel)]="player.about"></ion-textarea>
+    </ion-item>
+
+    <ion-button expand="full" type="submit">Update</ion-button>
+    <ion-button expand="full" (click)="logout()" color="danger">Logout</ion-button>
+  </form>
+
+
+</ion-content>

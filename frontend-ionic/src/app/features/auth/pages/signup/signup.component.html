@@ -1,0 +1,143 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-title>Signup</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-progress-bar *ngIf="processing" type="indeterminate"></ion-progress-bar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="signupForm" (ngSubmit)="onSignup()">
+    <ion-item>
+      <ion-label>Gender</ion-label>
+      <ion-segment formControlName="gender">
+        <ion-segment-button value="male">
+          <ion-label>Male</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="female">
+          <ion-label>Female</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input type="email" formControlName="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Password</ion-label>
+      <ion-input type="password" formControlName="password"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">First name</ion-label>
+      <ion-input type="text" formControlName="firstName"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Lastname</ion-label>
+      <ion-input type="text" formControlName="lastName"></ion-input>
+    </ion-item>
+
+
+
+
+
+    <ion-item>
+      <ion-label position="floating">Age</ion-label>
+      <ion-input type="number" formControlName="age"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Phonenumber</ion-label>
+      <ion-input type="text" formControlName="phoneNumber"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>User Type</ion-label>
+      <ion-segment formControlName="role">
+        <ion-segment-button value="player">
+          <ion-label>Player</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="coach">
+          <ion-label>Coach</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </ion-item>
+
+
+
+    <ion-item>
+      <ion-label position="floating">About</ion-label>
+      <ion-input type="text" formControlName="about"></ion-input>
+    </ion-item>
+
+
+    <ion-item *ngIf="isCoach()">
+      <ion-label>Category</ion-label>
+      <ion-select formControlName="categoryID">
+        <ion-select-option *ngFor="let category of categoryOptions" [value]="category.categoryID">{{ category.name
+          }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item *ngIf="isCoach()">
+      <ion-label>Years of Experience</ion-label>
+      <ion-input type="number" formControlName="yearsOfExperience"></ion-input>
+    </ion-item>
+
+    <ion-item *ngIf="isCoach()">
+      <ion-label>Price</ion-label>
+      <ion-input type="number" formControlName="price"></ion-input>
+    </ion-item>
+
+
+
+    <ion-item *ngIf="isCoach()">
+      <ion-label>Certificate</ion-label>
+      <input type="file" accept="image/*" (change)="onCertificateChange($event)" />
+    </ion-item>
+
+    <div class="error-message" *ngIf="certificateError">
+      <span>{{certificateError}}</span>
+    </div>
+
+    <div class="error-message" *ngIf="imageError">
+      <span>{{imageError}}</span>
+    </div>
+
+
+    <ion-item *ngIf="isPlayer()">
+      <ion-label>Weight (kg)</ion-label>
+      <ion-input type="number" formControlName="weight"></ion-input>
+    </ion-item>
+
+
+    <ion-item *ngIf="isPlayer()">
+      <ion-label>Height (cm)</ion-label>
+      <ion-input type="number" formControlName="height"></ion-input>
+    </ion-item>
+
+
+    <ion-item *ngIf="isPlayer()">
+      <ion-label>Years of Playing Experience</ion-label>
+      <ion-input type="number" formControlName="yearsOfPlaying"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Profile Image</ion-label>
+      <input type="file" accept="image/*" (change)="onProfileImageChange($event)" />
+    </ion-item>
+
+    <ion-button expand="full" type="submit" [disabled]="signupForm.invalid || processing">Sign
+      Up</ion-button>
+
+    <div class="error-message" *ngIf="error">
+      <span>{{error}}</span>
+    </div>
+
+  </form>
+</ion-content>

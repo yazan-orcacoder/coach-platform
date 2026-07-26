@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <h4 class="name-title" *ngIf="selectedUser">{{ selectedUser.firstName }} {{
+      selectedUser.lastName }}
+    </h4>
+    <ion-button *ngIf="selectedUser" class="call-button"
+      (click)="initAudioCall()"><ion-icon name="call"></ion-icon>
+    </ion-button>
+    <ion-button *ngIf="selectedUser" class="call-button"
+      (click)="initVideoCall()"><ion-icon name="videocam"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-menu side="start" contentId="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Users</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <ion-list>
+      <ion-item *ngFor="let user of users" (click)="selectUser(user)">
+        {{user.firstName}} {{user.lastName}}
+      </ion-item>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<ion-content id="main-content" class="chat-content">
+  <ion-list *ngIf="selectedUser">
+    <ion-item *ngFor="let message of conversations[selectedUser.accountID]">
+      <div class="wrapper">
+        <div class="message"
+          [ngClass]=" message.sender.uid == user.account.accountID  ? 'self' : 'other' ">
+          <p *ngIf="message.type === 'text'">
+            {{ message.text }}
+          </p>
+          <p *ngIf="message.type === 'image'">
+            <img [src]="message.data.url" width="200">
+          </p>
+          <p *ngIf="message.type === 'video'">
+            <video [src]="message.data.url" controls width="200"></video>
+          </p>
+        </div>
+      </div>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar *ngIf="selectedUser">
+    <ion-item>
+      <ion-label>Message</ion-label>
+      <ion-input [(ngModel)]="messageText"></ion-input>
+      <ion-button (click)="sendMessage()"><ion-icon name="send"></ion-icon>
+      </ion-button>
+      <input type="file" accept="image/*;capture=camera" id="imageFile"
+        class="hidden-file-input" (change)="sendMediaMessage($event, 'image')">
+      <label for="imageFile" class="custom-file-label"><ion-icon
+          name="image"></ion-icon></label>
+      &nbsp;
+      <input type="file" accept="video/*;capture=camera" id="videoFile"
+        class="hidden-file-input" (change)="sendMediaMessage($event, 'video')">
+      <label for="videoFile" class="custom-file-label"><ion-icon
+          name="videocam"></ion-icon></label>
+
+    </ion-item>
+
+  </ion-toolbar>
+</ion-footer>

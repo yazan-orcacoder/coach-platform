@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/settings">
+        <ion-icon name="settings" style="    font-size: 1.4rem;
+        margin-right: 10px;
+    "></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-progress-bar *ngIf="processing" type="indeterminate"></ion-progress-bar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="updateProfile()">
+
+    <div style="display: flex; justify-content: space-around; gap: 7px;">
+      <ion-badge color="success" class="coin" >
+        {{coach?.account?.coins}}
+        <ion-icon name="cash-outline"></ion-icon>
+      </ion-badge>
+
+      <ion-badge color="warning" class="coin" style="color: white" >
+        {{coach?.rating?.toFixed(1)}}
+        <ion-icon name="star-outline"></ion-icon>
+      </ion-badge>
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">First Name</ion-label>
+      <ion-input name="firstName" [(ngModel)]="coach.firstName"></ion-input>
+    </ion-item>
+    
+
+    <ion-item>
+      <ion-label position="stacked">Last Name</ion-label>
+      <ion-input name="lastName" [(ngModel)]="coach.lastName"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Price</ion-label>
+      <ion-input type="number"  name="price" [(ngModel)]="coach.price"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Age</ion-label>
+      <ion-input type="number" name="age" [(ngModel)]="coach.age"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Gender</ion-label>
+      <ion-select name="gender" [(ngModel)]="coach.gender">
+        <ion-select-option value="male">Male</ion-select-option>
+        <ion-select-option value="female">Female</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Years of Experience</ion-label>
+      <ion-input type="number" name="yearsOfExperience" [(ngModel)]="coach.yearsOfExperience"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">About</ion-label>
+      <ion-textarea name="about" [(ngModel)]="coach.about"></ion-textarea>
+    </ion-item>
+
+    <ion-button expand="full" type="submit">Update</ion-button>
+    <ion-button expand="full" (click)="logout()" color="danger">Logout</ion-button>
+  </form>
+
+
+
+
+</ion-content>

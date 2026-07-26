@@ -1,0 +1,53 @@
+.chat-content {
+  width: 100%;
+  background: red;
+}
+
+.message {
+  display: inline-block;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 5px;
+}
+.wrapper {
+  width: 100%;
+}
+.message.self {
+  background-color: #0084ff;
+  color: white;
+  float: right;
+}
+
+.message.other {
+  background-color: #fff;
+  color: black;
+  float: left;
+}
+
+.hidden-file-input {
+  height: 0;
+  overflow: hidden;
+  width: 0;
+}
+
+/* Custom styling for the label */
+.custom-file-label {
+  padding: 5px;
+  background-color: #3880ff;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.call-button {
+  float: right;
+  margin-right: 10px;
+}
+
+.name-title {
+  float: left;
+  text-align: center;
+  margin-top: 8px;
+  margin-left:8px;
+}

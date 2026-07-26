@@ -1,0 +1,51 @@
+<div class="call-container" *ngIf="user && call">
+
+  <div class="call-wrapper">
+    <h2 class="caller-name" *ngIf="other"> {{other.name}} </h2>
+    <h3 class="call-status"> {{status}} </h3>
+    <img class="caller-photo" *ngIf="otherAccount" [src]="getOtherPhoto"
+      alt="Caller Photo">
+  </div>
+  <div class="button-container">
+    <!-- Receiver -->
+    <button (click)="acceptCall()"
+      *ngIf="user.uid == call.receiver.uid &&  call.status == 'initiated'"
+      class="circular-button accept">
+      <ion-icon size="large" name="call"></ion-icon>
+    </button>
+    <button (click)="rejectCall()" class=" circular-button reject"
+      *ngIf="user.uid == call.receiver.uid &&  call.status == 'initiated'">
+      <ion-icon size="large" name="call"></ion-icon>
+    </button>
+
+    <!-- Sender -->
+    <button (click)="cancelCall()" class="circular-button reject"
+      *ngIf="user.uid == call.sender.uid &&  call.status == 'initiated'">
+      <ion-icon size="large" name="call"></ion-icon>
+    </button>
+
+    <!-- Incall -->
+    <!-- INITIATED: string;
+    ONGOING: string;
+    UNANSWERED: string;
+    REJECTED: string;
+    BUSY: string;
+    CANCELLED: string;
+    ENDED: string; -->
+    <button (click)="endCall()" class="circular-button reject"
+      *ngIf=" call.status == 'ongoing'">
+      <ion-icon size="large" name="call"></ion-icon>
+    </button>
+    <!-- Busy -->
+    <!-- Rejected -->
+    <!-- No answer -->
+    <!-- ended -->
+    <button (click)="close()" class="circular-button center reject"
+      *ngIf="['busy', 'rejected' , 'unanswered' , 'ended'].includes(call.status)">
+      <ion-icon size="large" name="close"></ion-icon>
+    </button>
+
+
+    <audio *ngIf="call.status == 'initiated' " loop autoplay src="assets/ringtone.mp3" style="visibility: hidden;" ></audio>
+  </div>
+</div>

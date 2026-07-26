@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Gyms</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/player"></ion-back-button>
+    </ion-buttons>
+
+
+  </ion-toolbar>
+
+
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- <ion-item>
+    <ion-label>Category</ion-label>
+    <ion-select [(ngModel)]="filter.selectedCategory" (ionChange)="fetchGyms()">
+      <ion-select-option *ngFor="let category of categoryOptions"
+        [value]="category.id">{{category.name}}</ion-select-option>
+    </ion-select>
+  </ion-item> -->
+
+
+
+  <ion-grid>
+
+    <ion-item>
+      <ion-label>Name</ion-label>
+      <ion-searchbar [(ngModel)]="search" (ionInput)="fetchGyms()"></ion-searchbar>
+      <ion-icon name="map" slot="end" routerLink="/search/gyms-map"></ion-icon>
+    </ion-item>
+
+    <ion-row>
+      <ion-col>
+        <ion-item>
+          <ion-label>Price</ion-label>
+          <ion-input type="number" [(ngModel)]="price" (ionChange)="filterGyms()"></ion-input>
+        </ion-item>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+
+  <ion-card *ngFor="let gym of filteredGyms">
+    <img [src]="gymImage(gym)" />
+    <ion-card-header>
+      <ion-card-title style="display: flex; align-items: center; justify-content: space-between;">
+
+        {{gym.name}}
+
+        <ion-badge color="tertiary">
+          {{ gym.price }} SYP
+        </ion-badge>
+      </ion-card-title>
+      <div style="display: flex; justify-content: space-between; margin-top: 7px;">
+        <ion-card-subtitle>{{gym.address}}</ion-card-subtitle>
+        <ion-card-subtitle>{{gym.phoneNumber}}</ion-card-subtitle>
+      </div>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="full" (click)="onWatch(gym.gymID)">Watch</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

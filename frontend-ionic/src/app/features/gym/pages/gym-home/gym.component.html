@@ -1,0 +1,47 @@
+<ion-split-pane contentId="main-content">
+
+  <ion-router-outlet id="main-content">
+  </ion-router-outlet>
+
+
+
+
+
+  <ion-tabs>
+
+    <ion-button expand="full" routerLink="/player/memberships" color="success" style="margin: 0;">
+      <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      My Gyms
+    </ion-button>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button routerLink="/player/trainings">
+        <ion-icon name="bicycle"></ion-icon>
+        <ion-label>Trainings</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button routerLink="/search/gyms">
+        <ion-icon name="ribbon"></ion-icon>
+        <ion-label>Gyms</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button routerLink="/player/">
+        <ion-icon name="home-outline"></ion-icon>
+        <ion-label>Home</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button routerLink="/player/coaches">
+        <ion-icon name="accessibility-outline"></ion-icon> 
+        <ion-label>Coaches</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button routerLink="/player/my-profile">
+        <ion-icon name="person"></ion-icon>
+        <ion-label>Profile</ion-label>
+      </ion-tab-button>
+
+
+    </ion-tab-bar>
+
+  </ion-tabs>
+
+</ion-split-pane>

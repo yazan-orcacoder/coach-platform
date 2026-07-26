@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Settings</ion-title>
+    <ion-buttons slot="end" (click)="back()">
+      <ion-icon name="arrow-back" style="    font-size: 1.5rem;
+      margin-right: 10px;
+  "></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-progress-bar *ngIf="processing" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="submitForm()">
+    <ion-item>
+      <ion-label position="stacked">Email</ion-label>
+      <ion-input type="email" name="email" [(ngModel)]="formData.email" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Phone Number</ion-label>
+      <ion-input type="tel" name="phoneNumber" [(ngModel)]="formData.phoneNumber"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">New Password</ion-label>
+      <ion-input type="password" name="password" [(ngModel)]="formData.password" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Profile Image</ion-label>
+      <input type="file" accept="image/*" (change)="onProfileImageChange($event)" />
+    </ion-item>
+
+
+    <ion-button expand="full" type="submit">Submit</ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,12 @@
+<ion-item class="wrapper">
+  <ion-input label-placement="floating" label="Search Exercise"
+    [(ngModel)]="searchTerm" (ionInput)="searchExercise()"></ion-input>
+  <ion-list class="exercies-list" *ngIf="exercises.length > 0">
+    <ion-item *ngFor="let exercise of exercises"
+      (click)="selectExercise(exercise)">
+      {{ exercise.name }}
+    </ion-item>
+  </ion-list>
+
+
+</ion-item>

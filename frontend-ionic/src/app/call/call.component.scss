@@ -1,0 +1,65 @@
+.call-container {
+  background: linear-gradient(to bottom, #239df4, #0b269d);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 20px;
+}
+.call-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  position: relative;
+}
+.streams-wrapper{
+  position: absolute;
+}
+.caller-name {
+  margin-top: 20px;
+}
+
+.call-status {
+  margin-top: 20px;
+}
+
+.caller-photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top:30px;
+}
+
+.button-container {
+  display: grid;
+  width: 100%;
+  padding: 20px;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.accept {
+  background-color: #25d366;
+  font-size: 24px;
+  justify-self: left;
+  color: #fff;
+  grid-column: 1;
+}
+
+.reject {
+  background-color: #d13a2f;
+  transform: rotate(90deg);
+  font-size: 24px;
+  justify-self: right;
+  grid-column: 3;
+  color: #fff;
+}
+
+.center {
+  justify-self: center;
+  grid-column: 2;
+}

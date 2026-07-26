@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Diet</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/coach/trainings"></ion-back-button>
+    </ion-buttons>
+    <ion-progress-bar *ngIf="processing" type="indeterminate"></ion-progress-bar>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <form class="table-form" [formGroup]="diet" (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-input label-placement="floating" label="Diet name" formControlName="name" type="text"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-textarea label-placement="floating" label="Description" formControlName="description"
+        type="textarea"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-input type="date" label-placement="floating" label="Start Date" formControlName="startDate"
+        displayFormat="YYYY-MM-DD">
+
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label-placement="floating" label="End Date" formControlName="endDate" type="date"
+        displayFormat="YYYY-MM-DD">
+      </ion-input>
+    </ion-item>
+
+    <div formArrayName="days">
+      <!-- @ts-ignore -->
+      <div *ngFor="let day of days.controls; let dayIndex = index" [formGroupName]="dayIndex" [@fadeInOut]>
+
+        <div class="table-header">
+          <ion-input label="Day" label-placement="floating" formControlName="day"></ion-input>
+          <ion-icon name="trash-outline" slot="center" (click)="removeDay(dayIndex)"></ion-icon>
+
+        </div>
+        <ion-grid>
+          <ion-row>
+            <ion-col>Meal</ion-col>
+            <ion-col>Quantity</ion-col>
+            <ion-col>Time</ion-col>
+            <ion-col>Order</ion-col>
+            <ion-col>Actions</ion-col>
+          </ion-row>
+
+          <div formArrayName="meals">
+            <!-- @ts-ignore -->
+            <ion-row *ngFor="let meal of getDayMeals(day); let mealIndex = index" [formGroupName]="mealIndex"
+              [@fadeInOut]>
+              <ion-col><ion-input formControlName="meal" placeholder="meal"></ion-input></ion-col>
+              <ion-col><ion-input formControlName="quantity" placeholder="quantity"></ion-input></ion-col>
+              <ion-col><ion-input formControlName="time" placeholder="time"></ion-input></ion-col>
+              <ion-col><ion-input type="number" formControlName="order"
+                  (ionChange)="sortDay(day)"></ion-input></ion-col>
+              <ion-col>
+                <ion-button style="margin: 10px 0px;" (click)="removeMeal(dayIndex, mealIndex)" class="small-button" fill="solid">
+                  <ion-icon name="trash-outline" ></ion-icon>
+                </ion-button>
+              </ion-col>
+            </ion-row>
+          </div>
+
+        </ion-grid>
+
+        <div class="padding-w">
+          <ion-button class="full-width" (click)="addMeal(dayIndex)">Add
+            Meal</ion-button>
+        </div>
+      </div>
+      <div class="padding-w">
+        <ion-button (click)="addDay()" class="full-width">Add Day</ion-button>
+      </div>
+    </div>
+    <div class="padding-w">
+      <ion-button [disabled]="this.processing ||  this.diet.invalid" class="full-width"
+        type="submit" color="success">Submit</ion-button>
+    </div>
+
+  </form>
+</ion-content>

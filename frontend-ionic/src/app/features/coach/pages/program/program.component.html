@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Program</ion-title>
+    <ion-progress-bar *ngIf="processing" type="indeterminate"></ion-progress-bar>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/coach/add-exercise">
+        <ion-icon name="add-circle" style="    font-size: 1.2rem;
+        margin-right: 10px;
+    "></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form class="table-form" [formGroup]="program" (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-input label-placement="floating" label="Program name" formControlName="name" type="text"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-textarea label-placement="floating" label="Description" formControlName="description"
+        type="textarea"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-input type="date" label-placement="floating" label="Start Date" formControlName="startDate"
+        displayFormat="YYYY-MM-DD">
+
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label-placement="floating" label="End Date" formControlName="endDate" type="date"
+        displayFormat="YYYY-MM-DD">
+      </ion-input>
+    </ion-item>
+
+    <div formArrayName="days">
+      <!-- @ts-ignore -->
+      <div *ngFor="let day of days.controls; let dayIndex = index" [formGroupName]="dayIndex" [@fadeInOut]>
+
+        <div class="table-header">
+          <ion-input label="Day" label-placement="floating" formControlName="day"></ion-input>
+          <ion-icon name="trash-outline" slot="center" (click)="removeDay(dayIndex)"></ion-icon>
+        </div>
+        <ion-grid>
+          <ion-row>
+            <ion-col>Exercise</ion-col>
+            <ion-col>Sets</ion-col>
+            <ion-col>Reps</ion-col>
+            <ion-col>Order</ion-col>
+            <ion-col>Actions</ion-col>
+          </ion-row>
+
+          <div formArrayName="exercises">
+            <!-- @ts-ignore -->
+            <ion-row *ngFor="let exercise of getDayExercises(day); let exerciseIndex = index"
+              [formGroupName]="exerciseIndex" [@fadeInOut]>
+              <ion-col>
+                <app-exercise-autocomplete (selectedExercise)="onSelectExercise(exercise, $event)"
+                  [searchTerm]="exercise.get('exercise')?.value ?  exercise.get('exercise')?.value.name : '' "></app-exercise-autocomplete>
+              </ion-col>
+              <ion-col><ion-input type="number" formControlName="sets"></ion-input></ion-col>
+              <ion-col><ion-input type="number" formControlName="reps"></ion-input></ion-col>
+              <ion-col><ion-input type="number" formControlName="order"
+                  (ionChange)="sortDay(day)"></ion-input></ion-col>
+              <ion-col>
+
+                <ion-button (click)="removeExercise(dayIndex, exerciseIndex)" class="small-button" fill="solid"
+                  style="margin: 10px 0px;">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+
+              </ion-col>
+            </ion-row>
+          </div>
+
+        </ion-grid>
+
+        <div class="padding-w">
+          <ion-button class="full-width" (click)="addExercise(dayIndex)">Add
+            Exercise</ion-button>
+        </div>
+      </div>
+      <div class="padding-w">
+        <ion-button (click)="addDay()" class="full-width">Add Day</ion-button>
+      </div>
+    </div>
+    <div class="padding-w">
+      <ion-button [disabled]="this.processing ||  this.program.invalid" class="full-width"
+        type="submit" color="success">Submit</ion-button>
+    </div>
+
+  </form>
+</ion-content>

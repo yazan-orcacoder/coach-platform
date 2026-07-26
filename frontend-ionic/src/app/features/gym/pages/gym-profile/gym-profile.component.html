@@ -1,0 +1,107 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ gym?.name }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/search/gyms"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-content>
+      <ion-img [src]="gymImage(gym?.logo)" *ngIf="gym?.account"></ion-img>
+      <ion-text>
+        <ion-card-title style="display: flex; align-items: center; justify-content: space-between; margin: 10px 0px;">
+
+          {{gym?.name}}
+
+          <ion-badge color="tertiary">
+            {{ gym?.price }} SYP
+          </ion-badge>
+        </ion-card-title>
+        <p>Address: {{ gym?.address }}</p>
+        <p>Phone: {{ gym?.phoneNumber }}</p>
+      </ion-text>
+
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-title>Categories</ion-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-chip *ngFor="let category of gym?.categories" color="tertiary">
+        {{ category.name }}
+      </ion-chip>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-title>Opening Times</ion-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let time of gym?.openingTimes">
+          {{ time.day }}: {{ time.startTime }} - {{ time.endTime }}
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+
+
+  <ion-card>
+    <ion-card-header>
+      <ion-title>Gallery</ion-title>
+    </ion-card-header>
+    <ion-card-content>
+      <swiper-container>
+        <swiper-slide *ngFor="let image of gym?.gallery">
+          <ion-img (click)="showImage(gymImage(image))" [src]="gymImage(image)"></ion-img>
+        </swiper-slide>
+      </swiper-container>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-title>Location</ion-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-content [fullscreen]="true" style="height: 30vh;">
+        <div class="leaflet" leaflet [leafletOptions]="options" (leafletMapReady)="onMapReady($event)"></div>
+      </ion-content>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-title>Coaches</ion-title>
+    </ion-card-header>
+    <ion-card-content>
+      <swiper-container>
+        <swiper-slide *ngFor="let coach of gym?.coaches" style="text-align: left;">
+          <img [src]="mainService.ApiService.MediaService.getMedia(coach.account.profileImage)" />
+          <ion-card-header>
+            <ion-card-title
+              style="display: flex; justify-content: space-between; align-items: center;">{{coach.firstName}}
+              {{coach.lastName}}
+            </ion-card-title>
+            <ion-card-subtitle>{{coach.about}}</ion-card-subtitle>
+            <ion-card-content style="padding-left: 0px;">
+              <p> Experience: {{coach.yearsOfExperience}} years
+              </p>
+
+              <p> Phonenumber: {{coach.account.phoneNumber}}
+              </p>
+            </ion-card-content>
+          </ion-card-header>
+        </swiper-slide>
+      </swiper-container>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

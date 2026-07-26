@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{trainings.length}} trainees</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/coach"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card *ngFor="let r of trainings">
+    <img [src]="mainService.ApiService.MediaService.getMedia(r.player.account.profileImage)" />
+    <ion-card-header>
+      <ion-card-title style="    display: flex;
+      align-items: center;
+      justify-content: space-between;
+  ">{{r.player.firstName}}
+        {{r.player.lastName}}
+        <ion-button color="danger" (click)="remove(r.trainingID)">
+
+          <ion-icon name="person-remove-outline" style="margin-right: 5px;"></ion-icon>
+          Cancel
+        </ion-button>
+      </ion-card-title>
+      <ion-card-subtitle>{{r.player.about}}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p> Experience: {{r.player.yearsOfPlaying}} years</p>
+      <p> Weight: {{r.player.weight}}</p>
+      <p> Height: {{r.player.height}}</p>
+      <p> gender: {{r.player.gender}}</p>
+      <p> Phonenumber: {{r.player.account.phoneNumber}}</p>
+      <div class="flex-right">
+        <ion-button color="success" [routerLink]="'/coach/program/' +  r.trainingID" class="circular-button"
+          fill="solid">
+          <ion-icon name="barbell"></ion-icon>
+        </ion-button>
+        <ion-button color="secondary" [routerLink]="'/coach/diet/' + r.trainingID" class="circular-button" fill="solid">
+          <ion-icon name="fast-food"></ion-icon>
+        </ion-button>
+        <ion-button color="tertiary" [routerLink]="'/chat/'" [queryParams]="{id: r.player.accountID}"
+          class="circular-button" fill="solid">
+          <ion-icon name="chatbubbles"></ion-icon>
+        </ion-button>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Diet</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/player/trainings"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <div *ngIf="!dietID">
+    <p class="ion-padding">The coach has not added a diet yet.</p>
+  </div>
+
+  <form *ngIf="dietID" class="table-form" [formGroup]="diet">
+    <ion-item>
+      <ion-input readonly="true" label-placement="floating" label="Diet name" formControlName="name"
+        type="text"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-textarea readonly="true" label-placement="floating" label="Description" formControlName="description"
+        type="textarea"></ion-textarea>
+    </ion-item>
+    <ion-item>
+      <ion-input readonly="true" type="date" label-placement="floating" label="Start Date" formControlName="startDate"
+        displayFormat="YYYY-MM-DD">
+
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input readonly="true" label-placement="floating" label="End Date" formControlName="endDate" type="date"
+        displayFormat="YYYY-MM-DD">
+      </ion-input>
+    </ion-item>
+
+    <div formArrayName="days">
+      <!-- @ts-ignore -->
+      <div *ngFor="let day of days.controls; let dayIndex = index" [formGroupName]="dayIndex" [@fadeInOut]>
+
+        <div class="table-header">
+          <ion-input readonly="true" label="Day" label-placement="floating" formControlName="day"></ion-input>
+        </div>
+        <ion-grid>
+          <ion-row>
+            <ion-col>Meal</ion-col>
+            <ion-col>Quantity</ion-col>
+            <ion-col>Time</ion-col>
+
+          </ion-row>
+
+          <div formArrayName="meals">
+            <!-- @ts-ignore -->
+            <ion-row [@fadeInOut] *ngFor="let meal of getDayMeals(day); let mealIndex = index"
+              [formGroupName]="mealIndex">
+              <ion-col><ion-input readonly="true" formControlName="meal"></ion-input></ion-col>
+              <ion-col><ion-input readonly="true" formControlName="quantity"></ion-input></ion-col>
+              <ion-col><ion-input readonly="true" formControlName="time"></ion-input></ion-col>
+
+
+            </ion-row>
+          </div>
+
+        </ion-grid>
+
+      </div>
+
+    </div>
+
+
+  </form>
+</ion-content>

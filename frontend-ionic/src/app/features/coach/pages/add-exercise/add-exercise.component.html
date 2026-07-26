@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Add Exercise</ion-title>
+    <ion-buttons slot="end" (click)="back()">
+      <ion-icon name="arrow-back" style="    font-size: 1.5rem;
+      margin-right: 10px;
+  "></ion-icon>
+    </ion-buttons>
+    <ion-progress-bar *ngIf="processing" type="indeterminate"></ion-progress-bar>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="stacked">Name</ion-label>
+      <ion-input [(ngModel)]="exercise.name" name="name" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Description</ion-label>
+      <ion-textarea [(ngModel)]="exercise.description" name="description" required></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Video Link</ion-label>
+      <ion-input [(ngModel)]="exercise.video" name="video" type="url" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Muscle</ion-label>
+      <ion-select [(ngModel)]="exercise.muscle" name="muscle" required>
+        <ion-select-option *ngFor="let muscle of muscleOptions" [value]="muscle.value">{{ muscle.label
+          }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-button type="submit" expand="full">Submit</ion-button>
+  </form>
+</ion-content>

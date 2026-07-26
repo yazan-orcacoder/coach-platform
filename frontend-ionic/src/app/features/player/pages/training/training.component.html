@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{trainings.length}} trainings</ion-title>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/player"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <ion-card *ngFor="let r of trainings">
+    <img [src]="mainService.ApiService.MediaService.getMedia(r.coach.account.profileImage)" />
+    <ion-card-header>
+      <ion-card-title style="    display: flex;
+      align-items: center;
+      justify-content: space-between;
+  ">{{r.coach.firstName}}
+        {{r.coach.lastName}}
+        <ion-button color="danger" (click)="remove(r.trainingID)">
+
+          <ion-icon name="person-remove-outline" style="margin-right: 5px;"></ion-icon>
+          Cancel
+        </ion-button>
+      </ion-card-title>
+      <ion-card-subtitle>{{r.coach.about}}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p> Experience: {{r.coach.yearsOfExperience}} years</p>
+      <p> Phonenumber: {{r.coach.account.phoneNumber}}
+      </p>
+      <div class="flex-right" style="justify-content: space-around;">
+
+
+        <ion-button color="primary" [routerLink]="'/player/program/' +  r.trainingID" class="circular-button"
+          fill="solid">
+          <ion-icon name="barbell"></ion-icon>
+        </ion-button>
+        <ion-button color="secondary" [routerLink]="'/player/diet/' + r.trainingID" class="circular-button"
+          fill="solid">
+          <ion-icon name="fast-food"></ion-icon>
+        </ion-button>
+        <ion-button color="tertiary" [routerLink]="'/chat/'" [queryParams]="{id: r.coach.accountID}"
+          class="circular-button" fill="solid">
+          <ion-icon name="chatbubbles"></ion-icon>
+        </ion-button>
+
+        <ion-button color="warning" (click)="rate(r.trainingID)" class="circular-button" fill="solid">
+          <ion-icon name="star" style="color: white;"></ion-icon>
+        </ion-button>
+
+        <ion-button color="success" (click)="pay(r.coach.accountID)" class="circular-button" fill="solid">
+          <ion-icon name="cash-outline" style="color: white;"></ion-icon>
+        </ion-button>
+
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

@@ -1,0 +1,84 @@
+.error-message{
+  display: block;
+  margin-top: 4px;
+  color: #a94442;
+  background-color: #f2dede;
+  border: 1px solid #ebccd1;
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+
+ion-item { 
+   margin: 10px;
+}
+
+form { 
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  margin: 0 auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.signup-prompt {
+  text-align: center;
+  margin-top: 20px;
+
+  a {
+    color: var(--ion-color-primary);
+    text-decoration: underline;
+  }
+}
+
+ion-content {
+  --ion-background-color: #f4f4f4;
+}
+
+ion-list {
+  margin-top: 20px;
+}
+
+ion-item {
+  --ion-padding-start: 10px;
+  --ion-padding-end: 10px;
+}
+
+ion-label {
+  font-weight: bold;
+}
+
+ion-select,
+ion-input,
+ion-textarea {
+  //   border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 8px;
+  width: 100%;
+}
+
+ion-button {
+  margin: 20px auto;
+  max-width: 20rem;
+}
+
+.error-message {
+  display: block;
+  margin-top: 4px;
+  color: #a94442;
+  background-color: #f2dede;
+  border: 1px solid #ebccd1;
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+
+ion-item {
+  margin: 10px;
+}
+
+form {
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  margin: 0 auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
