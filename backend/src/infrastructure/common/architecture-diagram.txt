@@ -1,0 +1,14 @@
+Presentation Layer
+  Controllers / DTOs
+        │
+        ▼
+Application Layer
+  Use Cases / Orchestration
+        │
+        ▼
+Domain Layer
+  Entities / Business Rules
+        │
+        ▼
+Infrastructure Layer
+  Repositories / DB / Auth / Storage / External Services
