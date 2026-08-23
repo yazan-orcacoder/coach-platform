@@ -1,149 +1,276 @@
 # Coach Platform
 
-> A software-engineered coaching platform built to demonstrate scalable backend architecture, clean software engineering practices, and end-to-end application development.
+> A backend-focused coaching platform built to demonstrate Clean Architecture, domain-driven design, REST API development, and end-to-end client-server integration.
 
-The primary goal of this project is to showcase backend software engineering rather than frontend development. The backend is designed around Clean Architecture principles with a clear separation between domain, application, infrastructure, and presentation layers, enabling maintainable, testable, and scalable code.
+Coach Platform is a software engineering project centered around the design of a modular NestJS backend. The project explores separation of concerns, dependency inversion, domain modeling, authentication, persistence, and API design.
 
-To demonstrate complete client-server integration, the repository also includes an Ionic mobile application that consumes the backend APIs.
+The repository also includes an Ionic/Angular client to demonstrate how the backend API can be consumed by a real application.
 
----
-
-## Project Goals
-
-This project was built to demonstrate:
+## What the Project Demonstrates
 
 * Clean Architecture and separation of concerns
-* Domain-driven software design
-* Scalable REST API development
-* Authentication and authorization
-* PostgreSQL data modeling
-* Dockerized development workflow
-* API documentation with Swagger
-* End-to-end integration with a mobile client
-
----
+* Domain-driven design principles
+* Dependency inversion and repository abstractions
+* Modular REST API development
+* JWT authentication and role-based authorization
+* PostgreSQL persistence with TypeORM
+* Request validation and exception handling
+* Swagger/OpenAPI API documentation
+* Dockerized local development
+* Client-server integration with Ionic/Angular
+* Architectural and system-level documentation
 
 ## Features
 
 ### Backend
 
-* JWT Authentication & Authorization
+* JWT authentication and authorization
 * Role-based access control
-* Modular REST API built with NestJS
-* PostgreSQL persistence using TypeORM
-* Layered architecture with dependency inversion
-* File upload support
+* Account, player, coach, gym, membership, training, program, diet, exercise, rating, and transaction workflows
+* REST API built with NestJS
+* Domain entities and repository interfaces
+* Application use cases
+* TypeORM repositories
+* PostgreSQL persistence
 * Request validation
+* File/media handling
 * Swagger/OpenAPI documentation
-* Dockerized local development
+* Health check endpoint
+* Dockerized PostgreSQL development environment
 
 ### Mobile Client
 
-* Ionic application consuming backend APIs
+* Ionic/Angular application
 * Authentication flow
-* Demonstrates real client-server communication
-
----
+* Backend API integration
+* Client-server communication
 
 ## Architecture
 
-The backend follows the principles of **Clean Architecture**, keeping business logic independent from frameworks and infrastructure.
+The backend is organized around Clean Architecture principles, with domain concepts and repository abstractions separated from infrastructure concerns.
 
-```text
-                    Ionic Mobile App
-                           │
-                           ▼
-                  REST API (Controllers)
-                           │
-                           ▼
-                 Application Layer (Use Cases)
-                           │
-                           ▼
-                     Domain Layer
-              (Entities & Business Rules)
-                           │
-                           ▼
-                 Repository Interfaces
-                           │
-                           ▼
-             Infrastructure Implementations
-                 (TypeORM, JWT, Storage)
-                           │
-                           ▼
-                      PostgreSQL
+```mermaid
+flowchart TB
+
+    Client["Ionic / Angular Client"]
+
+    subgraph Backend["NestJS Backend"]
+
+        subgraph Presentation["Presentation"]
+            Controllers["Controllers"]
+            Guards["JWT Guards"]
+            DTOs["DTOs & Validation"]
+        end
+
+        subgraph Application["Application"]
+            UseCases["Application Use Cases"]
+            Services["Application Services"]
+        end
+
+        subgraph Domain["Domain"]
+            Entities["Entities"]
+            Interfaces["Repository Interfaces"]
+            Rules["Business Rules"]
+        end
+
+        subgraph Infrastructure["Infrastructure"]
+            Repositories["Repository Implementations"]
+            TypeORM["TypeORM"]
+            PostgreSQL[("PostgreSQL")]
+            JWT["JWT"]
+            Storage["Media Storage"]
+        end
+
+        Controllers --> UseCases
+        Guards --> Controllers
+        DTOs --> Controllers
+
+        UseCases --> Services
+        Services --> Entities
+        Services --> Rules
+        Services --> Interfaces
+
+        Interfaces -. implemented by .-> Repositories
+        Repositories --> TypeORM
+        TypeORM --> PostgreSQL
+
+        Services --> JWT
+        Services --> Storage
+    end
+
+    Client -->|HTTP / REST| Controllers
 ```
 
-The dependency flow always points toward the domain layer, allowing infrastructure components to be replaced without affecting business logic.
+The project uses interfaces at the domain boundary and concrete implementations in infrastructure. This keeps application logic from being directly coupled to persistence and other external concerns.
 
----
+The repository contains additional diagrams covering the system architecture, authentication flow, training flow, entity relationships, module dependencies, and request lifecycle.
+
+See [`docs/diagrams`](./docs/diagrams).
+
+## Domain Model
+
+The platform models several core concepts around accounts, players, coaches, gyms, memberships, training, and related data.
+
+The main relationships can be explored in the project's Entity Relationship Diagram:
+
+[`docs/diagrams/erd.md`](./docs/diagrams/erd.md)
+
+```mermaid
+erDiagram
+
+    ACCOUNT ||--o| PLAYER : owns
+    ACCOUNT ||--o| COACH : owns
+    ACCOUNT ||--o| GYM : owns
+
+    CATEGORY ||--o{ COACH : classifies
+
+    PLAYER ||--o{ MEMBERSHIP : has
+    GYM ||--o{ MEMBERSHIP : offers
+
+    COACH ||--o{ ENROLLMENT : works_at
+    GYM ||--o{ ENROLLMENT : employs
+
+    PLAYER ||--o{ TRAINING : receives
+    COACH ||--o{ TRAINING : provides
+
+    TRAINING ||--o{ PROGRAM : contains
+    TRAINING ||--o{ DIET : contains
+    TRAINING ||--o{ RATING : receives
+
+    ACCOUNT ||--o{ TRANSACTION : sends
+    ACCOUNT ||--o{ TRANSACTION : receives
+```
+
+## Authentication Flow
+
+Authentication is implemented using a JWT-based login flow.
+
+```mermaid
+sequenceDiagram
+
+    actor User
+    participant Client
+    participant AuthController
+    participant AuthService
+    participant AccountRepository
+    participant PostgreSQL
+
+    User->>Client: Enter email & password
+    Client->>AuthController: POST /auth/login
+    AuthController->>AuthService: validateUser()
+    AuthService->>AccountRepository: findByEmail()
+    AccountRepository->>PostgreSQL: Query account
+    PostgreSQL-->>AccountRepository: Account
+    AccountRepository-->>AuthService: User entity
+    AuthService->>AuthService: Verify password
+    AuthService->>AuthService: Generate JWT
+    AuthService-->>AuthController: JWT token
+    AuthController-->>Client: 200 OK + token
+    Client-->>User: Login successful
+```
+
+The complete authentication diagram is available at [`docs/diagrams/auth-flow.md`](./docs/diagrams/auth-flow.md).
+
+## Backend Structure
+
+The backend is organized into three main areas:
+
+```text
+backend/
+└── src/
+    ├── domain/
+    │   ├── adapters/
+    │   ├── configuration/
+    │   ├── entities/
+    │   ├── models/
+    │   └── repositories/
+    │
+    ├── use-cases/
+    │   ├── account.usecases.ts
+    │   ├── coach.usecases.ts
+    │   ├── gym.usecases.ts
+    │   ├── membership.usecases.ts
+    │   ├── player.usecases.ts
+    │   ├── training.usecases.ts
+    │   └── ...
+    │
+    ├── infrastructure/
+    │   ├── common/
+    │   ├── configuration/
+    │   ├── controllers/
+    │   ├── repositories/
+    │   ├── services/
+    │   └── usecases-proxy/
+    │
+    ├── app.module.ts
+    └── main.ts
+```
+
+The `domain` layer contains the core entities and abstractions.
+
+The `use-cases` layer contains application operations for the different areas of the platform.
+
+The `infrastructure` layer contains framework-specific implementations such as controllers, repositories, services, configuration, and use-case proxies.
 
 ## Technology Stack
 
-| Layer             | Technologies       |
-| ----------------- | ------------------ |
-| Backend           | NestJS, TypeScript |
-| Database          | PostgreSQL         |
-| ORM               | TypeORM            |
-| Authentication    | JWT                |
-| API Documentation | Swagger            |
-| Mobile            | Ionic + Angular    |
-| Containerization  | Docker             |
-| Validation        | class-validator    |
-
----
+| Area                 | Technology         |
+| -------------------- | ------------------ |
+| Backend              | NestJS, TypeScript |
+| Database             | PostgreSQL         |
+| ORM                  | TypeORM            |
+| Authentication       | JWT                |
+| API                  | REST               |
+| API Documentation    | Swagger / OpenAPI  |
+| Validation           | class-validator    |
+| Mobile               | Ionic, Angular     |
+| Database Development | Docker             |
 
 ## Repository Structure
 
 ```text
 coach-platform/
-
-├── backend/               # NestJS backend
-├── frontend-ionic/        # Ionic mobile client
-├── docs/                  # Architecture & technical documentation
+├── backend/                # NestJS backend
+│   ├── env/                # Environment configuration
+│   ├── src/                # Backend source code
+│   ├── test/               # Tests
+│   └── docker-compose.yml  # PostgreSQL development service
+│
+├── frontend-ionic/         # Ionic / Angular client
+│
+├── docs/
+│   └── diagrams/           # Mermaid architecture and flow diagrams
 │
 ├── README.md
 └── LICENSE
 ```
 
----
+## Documentation
 
-## Backend Structure
+The repository includes a collection of Mermaid diagrams documenting different aspects of the system:
 
-```text
-backend/src/
-
-domain/
-    Entities
-    Repository interfaces
-    Business rules
-    Adapter interfaces
-
-application/
-    Use cases
-    Application services
-
-infrastructure/
-    Database
-    External services
-    Repository implementations
-
-presentation/
-    Controllers
-    DTOs
-    API layer
-```
-
-This separation keeps the core business logic independent from NestJS, TypeORM, and other external libraries.
-
----
+* [System Architecture](./docs/diagrams/system-architecture.md)
+* [Clean Architecture](./docs/diagrams/clean-architecture.md)
+* [Authentication Flow](./docs/diagrams/auth-flow.md)
+* [Create Training Flow](./docs/diagrams/create-training-flow.md)
+* [Entity Relationship Diagram](./docs/diagrams/erd.md)
+* [Module Dependencies](./docs/diagrams/module-dependencies.md)
+* [Request Lifecycle](./docs/diagrams/request-lifecycle.md)
 
 ## Getting Started
+
+The backend can be run locally using Node.js and Docker.
+
+### Prerequisites
+
+* Node.js 18+
+* Docker
+* npm or Yarn
 
 ### Clone the repository
 
 ```bash
 git clone https://github.com/yazan-orcacoder/coach-platform.git
-
 cd coach-platform/backend
 ```
 
@@ -153,15 +280,19 @@ cd coach-platform/backend
 npm install
 ```
 
-### Configure environment
+### Configure the environment
 
-Create the required environment variables.
+The backend includes a local environment template under `backend/env`.
 
 ```bash
 cp env/local.env .env
 ```
 
-### Start the database
+Adjust the values if required for your local environment.
+
+### Start PostgreSQL
+
+The Docker Compose configuration starts the PostgreSQL database used by the backend.
 
 ```bash
 docker compose up -d
@@ -173,65 +304,35 @@ docker compose up -d
 npm run start:dev
 ```
 
-The API will be available locally.
+The API runs on port `9000` by default.
 
-Swagger documentation can be accessed after starting the application.
+Swagger documentation is available at:
 
----
+```text
+http://localhost:9000/swagger
+```
 
-## Documentation
+The health check endpoint is available at:
 
-Detailed documentation is available in the `docs` directory.
+```text
+http://localhost:9000/api/health
+```
 
-* Architecture Overview
-* Entity Relationship Diagram (ERD)
-* API Documentation
-* Design Decisions
-* Deployment Guide
+### Run tests
 
----
+```bash
+npm run test
+```
 
-## Screenshots
+## Project Status
 
-The repository will include:
+This project is archived.
 
-* Swagger API documentation
-* System architecture diagram
-* Entity Relationship Diagram
-* Mobile application screenshots
-* Database schema
+It is preserved as a portfolio and learning artifact rather than as an actively maintained product. No further feature development is planned.
 
----
+The repository represents the state of the project at the end of its development. Some areas may therefore be incomplete or reflect development decisions that were made during the original implementation.
 
-## Design Principles
-
-This project emphasizes software engineering practices over framework-specific implementation.
-
-Key principles include:
-
-* Clean Architecture
-* Dependency Inversion
-* Separation of Concerns
-* Repository Pattern
-* Modular Design
-* Maintainability
-* Scalability
-* Testability
-
----
-
-## Roadmap
-
-* [ ] Complete architecture documentation
-* [ ] Publish Entity Relationship Diagram
-* [ ] Add sequence diagrams
-* [ ] Increase automated test coverage
-* [ ] CI/CD pipeline
-* [ ] Kubernetes deployment
-* [ ] Monitoring and observability
-* [ ] Performance benchmarks
-
----
+The purpose of the repository is to demonstrate the engineering and architectural approaches explored in the project, rather than to provide a production-ready coaching platform.
 
 ## License
 
